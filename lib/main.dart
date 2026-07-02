@@ -486,7 +486,9 @@ class _DashState extends State<Dashboard> {
         final val = event.snapshot.value;
         if (val != null) {
           setState(() {
-            _wifiDist = double.tryParse(val.toString()) ?? -1.0;
+            double rawDist = double.tryParse(val.toString()) ?? -1.0;
+            // Apply 0.35 calibration factor to scale RSSI distance to actual physical distance
+            _wifiDist = rawDist > 0.0 ? rawDist * 0.35 : -1.0;
           });
           _updateLogic();
         }
@@ -608,8 +610,11 @@ class _DashState extends State<Dashboard> {
   void _sendSmsCommand() {
     _db.child("commands").update({"send_sms_location": true});
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text("SMS Location command sent to module!")),
+      const SnackBar(content: Text("SMS Location command sent to tracker")),
     );
+    Future.delayed(const Duration(seconds: 9), () {
+      _db.child("commands").update({"send_sms_location": false});
+    });
   }
 
   void _showLimitDialog() {

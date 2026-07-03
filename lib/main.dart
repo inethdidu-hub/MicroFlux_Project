@@ -612,7 +612,7 @@ class _DashState extends State<Dashboard> {
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(content: Text("SMS Location command sent to tracker")),
     );
-    Future.delayed(const Duration(seconds: 9), () {
+    Future.delayed(const Duration(seconds: 20), () {
       _db.child("commands").update({"send_sms_location": false});
     });
   }

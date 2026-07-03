@@ -487,8 +487,8 @@ class _DashState extends State<Dashboard> {
         if (val != null) {
           setState(() {
             double rawDist = double.tryParse(val.toString()) ?? -1.0;
-            // Apply 0.35 calibration factor to scale RSSI distance to actual physical distance
-            _wifiDist = rawDist > 0.0 ? rawDist * 0.35 : -1.0;
+            // Restore raw distance to align with firmware alarm logic
+            _wifiDist = rawDist > 0.0 ? rawDist : -1.0;
           });
           _updateLogic();
         }

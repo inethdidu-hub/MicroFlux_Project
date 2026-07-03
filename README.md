@@ -149,7 +149,7 @@ You can configure the tracker by sending these SMS commands directly to the SIM 
    <video src="https://github.com/user-attachments/assets/fcc2a1b2-7db3-4b27-ac3c-36996fe0e8c6" width=600px controls>
    </video>
    <br>
-   <em> Video: Demonstration how our device work when the user defined maximum secure distance is exceeded by the bag</em>
+   <em> Video: Demonstration how our device works when the user defined maximum secure distance is exceeded by the bag</em>
    <br>
    <video src="https://github.com/user-attachments/assets/5b01ec4f-f274-4df6-b0a1-d39a990bd3ad" width=600px controls>
    </video>

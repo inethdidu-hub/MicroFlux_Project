@@ -75,6 +75,7 @@ void onStart(ServiceInstance service) async {
   bool isMuted = false;
   bool lastInDanger = false;
   double lastFirebaseDist = -1;
+  double wifiDist = -1.0;
 
   final db = FirebaseDatabase.instance.ref();
   final _audioPlayer = AudioPlayer();
@@ -175,7 +176,7 @@ void onStart(ServiceInstance service) async {
     String cause = "";
     String currentMsg = "Signal Tracking";
 
-    bool isGPSInvalid = (bagLat == 0.0 && bagLon == 0.0) || isLbs;
+    bool isGPSInvalid = ((bagLat == 0.0 && bagLon == 0.0) || isLbs) && wifiDist <= 0.0;
 
     if (isGPSInvalid) {
       inDanger = false;
@@ -246,7 +247,10 @@ void onStart(ServiceInstance service) async {
   }
 
   void _updateBgDistance() {
-    if ((bagLat == 0.0 && bagLon == 0.0) || isLbs) {
+    if (wifiDist > 0.0) {
+      distance = wifiDist;
+      checkStatus();
+    } else if ((bagLat == 0.0 && bagLon == 0.0) || isLbs) {
       distance = 0.0;
       checkStatus();
     } else if (phoneLat != 0 && phoneLon != 0) {
@@ -305,6 +309,14 @@ void onStart(ServiceInstance service) async {
     final val = event.snapshot.value;
     isReedSwitchOpen = (val == true || val == "true" || val == 1);
     checkStatus();
+  });
+
+  db.child("bag_data/wifi_dist").onValue.listen((event) {
+    final val = event.snapshot.value;
+    if (val != null) {
+      wifiDist = double.tryParse(val.toString()) ?? -1.0;
+      _updateBgDistance();
+    }
   });
 
   // 3. Listen to Bag Location

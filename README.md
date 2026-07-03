@@ -143,3 +143,8 @@ You can configure the tracker by sending these SMS commands directly to the SIM 
 2. Run `flutter pub get` in the project root directory.
 3. Configure your Firebase project options inside `lib/firebase_options.dart`.
 4. Connect your mobile phone and run `flutter run` to launch the app!
+
+## Project Group
+<img width="3024" height="4032" alt="WhatsApp Image 2026-07-03 at 11 11 48 PM" src="https://github.com/user-attachments/assets/24195e18-96a1-4bf2-8888-00b905282060" />
+*Figure: Team MicroFlux | M.Ineth Didulanga | Gethmin Ranasighe | Dineth Sewmina | Udul Dewmina *
+

@@ -610,11 +610,8 @@ class _DashState extends State<Dashboard> {
   void _sendSmsCommand() {
     _db.child("commands").update({"send_sms_location": true});
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text("SMS Location command sent to tracker")),
+      const SnackBar(content: Text("SMS Location command sent to module!")),
     );
-    Future.delayed(const Duration(seconds: 20), () {
-      _db.child("commands").update({"send_sms_location": false});
-    });
   }
 
   void _showLimitDialog() {

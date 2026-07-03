@@ -144,6 +144,20 @@ You can configure the tracker by sending these SMS commands directly to the SIM 
 3. Configure your Firebase project options inside `lib/firebase_options.dart`.
 4. Connect your mobile phone and run `flutter run` to launch the app!
 
+## Project Demonstration
+<p align="center">
+   <video src="https://github.com/user-attachments/assets/fcc2a1b2-7db3-4b27-ac3c-36996fe0e8c6" width=600px controls>
+   </video>
+   <br>
+   <em> Video: Demonstration how our device work when the user defined maximum secure distance is exceeded by the bag</em>
+   <br>
+   <video src="https://github.com/user-attachments/assets/5b01ec4f-f274-4df6-b0a1-d39a990bd3ad" width=600px controls>
+   </video>
+   <br>
+   <em> Video : Demonstration of removing the part inwhich the magnet has been attached from the device. Then the device detects seperation of the device from the bag and according to that the alert system is triggered out </em>
+</p>
+   
+   
 ## Project Group
 <p align="center">
     <img width="500" height="600" alt="WhatsApp Image 2026-07-03 at 11 11 48 PM" src="https://github.com/user-attachments/assets/24195e18-96a1-4bf2-8888-00b905282060" />

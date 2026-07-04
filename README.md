@@ -188,6 +188,20 @@ The following metrics were captured during system validation and testing:
 
 ---
 
+## 👥 Project Demonstration
+
+<p align="center">
+   <video src="https://github.com/user-attachments/assets/fcc2a1b2-7db3-4b27-ac3c-36996fe0e8c6" width="600px" controls></video>
+   <br>
+   <em>Video: Demonstration of how the tracker functions when the user-defined maximum secure distance is exceeded.</em>
+   <br><br>
+   <video src="https://github.com/user-attachments/assets/5b01ec4f-f274-4df6-b0a1-d39a990bd3ad" width="600px" controls></video>
+   <br>
+   <em>Video: Demonstration of device tamper detection. The alert triggers immediately upon magnet separation.</em>
+</p>
+
+---
+
 ## 👥 Project Group
 
 <p align="center">

@@ -62,6 +62,11 @@ graph TD
     App <-->|Firebase SDK / Live Sync| Firebase
 ```
 
+### 🖼️ Visual Architecture Overview
+<p align="center">
+  <img src="assets/software_architecture.png" width="750px" alt="MicroFlux Software Architecture">
+</p>
+
 ### 📶 Mathematical Proximity Modeling (Log-Distance Path Loss)
 
 To estimate proximity distance ($d$) using the Wi-Fi RSSI (Received Signal Strength Indicator), the ESP32 firmware implements the **Log-Distance Path Loss Model**:

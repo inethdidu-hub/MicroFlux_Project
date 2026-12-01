@@ -1,8 +1,14 @@
+```javascript
 const http = require('http');
 const https = require('https');
 
-const FIREBASE_HOST = 'YOUR_FIREBASE_PROJECT_ID-default-rtdb.firebaseio.com';
+const FIREBASE_HOST = process.env.FIREBASE_HOST;
 const PORT = process.env.PORT || 8080;
+
+if (!FIREBASE_HOST) {
+  console.error('Set FIREBASE_HOST environment variable');
+  process.exit(1);
+}
 
 const server = http.createServer((req, res) => {
   // CORS Headers
@@ -16,8 +22,11 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  console.log(`[PROXY] Incoming: ${req.method} ${req.url.split('?')[0]}`);
-  
+  const queryIndex = req.url.indexOf('?');
+  const safeUrl = queryIndex === -1 ? req.url : req.url.slice(0, queryIndex);
+
+  console.log(`[PROXY] Incoming: ${req.method} ${safeUrl}`);
+
   // Clone incoming headers and override host for Firebase
   const headers = { ...req.headers };
   headers['host'] = FIREBASE_HOST;
@@ -33,7 +42,7 @@ const server = http.createServer((req, res) => {
 
   const firebaseReq = https.request(options, (firebaseRes) => {
     console.log(`[PROXY] Firebase Response: ${firebaseRes.statusCode}`);
-    
+
     res.writeHead(firebaseRes.statusCode, {
       'Content-Type': firebaseRes.headers['content-type'] || 'application/json',
       'Access-Control-Allow-Origin': '*'
@@ -42,7 +51,7 @@ const server = http.createServer((req, res) => {
   });
 
   firebaseReq.on('error', (err) => {
-    console.error(`[PROXY CONNECTION ERROR] URL: ${req.url.split('?')[0]}, Error: ${err.message}`);
+    console.error(`[PROXY CONNECTION ERROR] URL: ${safeUrl}, Error: ${err.message}`);
     res.writeHead(500, { 'Content-Type': 'text/plain' });
     res.end(`Proxy Error: ${err.message}`);
   });
@@ -54,3 +63,4 @@ const server = http.createServer((req, res) => {
 server.listen(PORT, () => {
   console.log(`HTTP-to-HTTPS Proxy running on port ${PORT}`);
 });
+```

@@ -172,7 +172,7 @@ class _RegisterState extends State<RegisterScreen> {
           phoneLon = position.longitude;
         }
       } catch (e) {
-        debugPrint("Error fetching phone GPS location: $e");
+        debugPrint("Error fetching phone GPS location");
       }
 
       final db = FirebaseDatabase.instance.ref();
@@ -228,7 +228,7 @@ class _RegisterState extends State<RegisterScreen> {
           }
         });
       } catch (e) {
-        debugPrint("Error launching SMS composer: $e");
+        debugPrint("Error launching SMS composer");
       }
     } catch (e) {
       if (!mounted) return;
@@ -711,7 +711,7 @@ class _DashState extends State<Dashboard> {
         service.invoke("stop_service");
       }
     } catch (e) {
-      debugPrint("Error stopping service: $e");
+      debugPrint("Error stopping service");
     }
     
     // Send WIFI:RESET SMS to module
@@ -722,7 +722,7 @@ class _DashState extends State<Dashboard> {
           await launchUrl(smsUri);
         }
       } catch (e) {
-        debugPrint("Error launching SMS: $e");
+        debugPrint("Error launching SMS");
       }
     }
     

@@ -1,7 +1,7 @@
 const http = require('http');
 const https = require('https');
 
-const FIREBASE_HOST = 'microplux-anti-theft-app-2026-default-rtdb.firebaseio.com';
+const FIREBASE_HOST = 'YOUR_FIREBASE_PROJECT_ID-default-rtdb.firebaseio.com';
 const PORT = process.env.PORT || 8080;
 
 const server = http.createServer((req, res) => {
@@ -16,7 +16,7 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  console.log(`[PROXY] Incoming: ${req.method} ${req.url}`);
+  console.log(`[PROXY] Incoming: ${req.method} ${req.url.split('?')[0]}`);
   
   // Clone incoming headers and override host for Firebase
   const headers = { ...req.headers };
@@ -42,7 +42,7 @@ const server = http.createServer((req, res) => {
   });
 
   firebaseReq.on('error', (err) => {
-    console.error(`[PROXY CONNECTION ERROR] URL: ${req.url}, Error: ${err.message}`);
+    console.error(`[PROXY CONNECTION ERROR] URL: ${req.url.split('?')[0]}, Error: ${err.message}`);
     res.writeHead(500, { 'Content-Type': 'text/plain' });
     res.end(`Proxy Error: ${err.message}`);
   });

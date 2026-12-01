@@ -12,17 +12,17 @@
 
 // ThingSpeak ThingHTTP Proxy configuration
 const String TS_URL = "http://api.thingspeak.com/apps/thinghttp/send_request";
-String tsGetCommandsKey = "CKJ2JJ1UUD3ED45G";
-String tsWriteTelemetryKey = "ERAUMAMO68Y7GXSM";
-String tsResetCommandsKey = "0H7FWFTR8CTF5Y59";
+String tsGetCommandsKey = "YOUR_THINGSPEAK_GET_COMMANDS_API_KEY";
+String tsWriteTelemetryKey = "YOUR_THINGSPEAK_WRITE_TELEMETRY_API_KEY";
+String tsResetCommandsKey = "YOUR_THINGSPEAK_RESET_COMMANDS_API_KEY";
 
 // ThingSpeak MQTT Configuration
 String tsMqttHost = "mqtt3.thingspeak.com";
 const int tsMqttPort = 1883;
-String tsChannelID = "3418086";                  // ThingSpeak Channel ID
-String tsMqttClientID = "DDYqNyUwKjQVCyguAwwVHhY";  // ThingSpeak MQTT Client ID
-String tsMqttUsername = "DDYqNyUwKjQVCyguAwwVHhY";  // ThingSpeak MQTT Username
-String tsMqttPassword = "DwINN09LTBCMgesANiAIbRi7";  // ThingSpeak MQTT Password
+String tsChannelID = "YOUR_CHANNEL_ID";                  // ThingSpeak Channel ID
+String tsMqttClientID = "YOUR_CLIENT_ID";  // ThingSpeak MQTT Client ID
+String tsMqttUsername = "YOUR_MQTT_USERNAME";  // ThingSpeak MQTT Username
+String tsMqttPassword = "YOUR_MQTT_PASSWORD";  // ThingSpeak MQTT Password
 bool mqttActive = false;
 
 const int ledPin = 14, buzzerPin = 13, onboardLED = 2, reedPin = 32, voltPin = 34;
@@ -67,7 +67,7 @@ double lastUploadedLat = 0.0, lastUploadedLon = 0.0; // Default: 0.0 to indicate
 unsigned long lastCoordinateUpdateTime = 0;
 
 // Wi-Fi Geolocation API configuration (Unwired Labs - FREE, no credit card required)
-String unwiredToken = "pk.165ed003b34e8fe7a8c4cbb035d6269b"; // User's Unwired Labs Token
+String unwiredToken = "YOUR_UNWIRED_TOKEN"; // User's Unwired Labs Token
 bool isWifiLocation = false;
 double wifiLat = 0.0, wifiLon = 0.0;
 unsigned long lastWifiLocQuery = 0;
@@ -246,8 +246,8 @@ void setup() {
   appBuzzer = prefs.getBool("appBuzzer", false);
   appLed = prefs.getBool("appLed", false);
   apn = prefs.getString("apn", "mobitel");
-  wifiSSID = prefs.getString("wifiSSID", "Ineth's Network");
-  wifiPassword = prefs.getString("wifiPassword", "fvfl5152");
+  wifiSSID = prefs.getString("wifiSSID", "YOUR_WIFI_SSID");
+  wifiPassword = prefs.getString("wifiPassword", "YOUR_WIFI_PASSWORD");
   wifiLat = prefs.getDouble("wifiLat", 0.0);
   wifiLon = prefs.getDouble("wifiLon", 0.0);
   if (wifiLat != 0.0 && wifiLon != 0.0) {
@@ -646,7 +646,7 @@ void httpPatch(String path, String payload) {
   if (currentNetMode == NET_WIFI) {
     if (!wifiHttpInitialized) {
       wifiSecureClient.setInsecure();
-      String url = "https://microplux-anti-theft-app-2026-default-rtdb.firebaseio.com/" + path;
+      String url = "https://YOUR_FIREBASE_PROJECT_ID-default-rtdb.firebaseio.com/" + path;
       wifiHttpClient.setReuse(true); // Enable HTTP Keep-Alive/Connection Reuse
       wifiHttpClient.begin(wifiSecureClient, url);
       wifiHttpClient.addHeader("Content-Type", "application/json");
@@ -1381,7 +1381,7 @@ void learnWiFiLocation(double lat, double lon) {
   HTTPClient http;
   
   // Check if MAC is already registered in Firebase wifi_db to prevent redundant writes
-  String url = "https://microplux-anti-theft-app-2026-default-rtdb.firebaseio.com/wifi_db/" + cleanMacAddress + ".json";
+  String url = "https://YOUR_FIREBASE_PROJECT_ID-default-rtdb.firebaseio.com/wifi_db/" + cleanMacAddress + ".json";
   http.begin(client, url);
   int httpCode = http.GET();
   if (httpCode == HTTP_CODE_OK) {
@@ -1436,7 +1436,7 @@ void queryWiFiLocation() {
   client.setInsecure();
   HTTPClient http;
   String firebaseResult = "null";
-  String url = "https://microplux-anti-theft-app-2026-default-rtdb.firebaseio.com/wifi_db/" + cleanMacAddress + ".json";
+  String url = "https://YOUR_FIREBASE_PROJECT_ID-default-rtdb.firebaseio.com/wifi_db/" + cleanMacAddress + ".json";
   
   http.begin(client, url);
   int httpCode = http.GET();
@@ -1526,7 +1526,7 @@ void performWiFiGetCommands() {
   WiFiClientSecure client;
   client.setInsecure(); // Bypass certificate validation for simplicity
   HTTPClient http;
-  String url = "https://microplux-anti-theft-app-2026-default-rtdb.firebaseio.com/commands.json";
+  String url = "https://YOUR_FIREBASE_PROJECT_ID-default-rtdb.firebaseio.com/commands.json";
   http.begin(client, url);
   int httpCode = http.GET();
   if (httpCode == HTTP_CODE_OK) {

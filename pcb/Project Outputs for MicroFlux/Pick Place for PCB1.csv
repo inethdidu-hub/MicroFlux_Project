@@ -1,0 +1,32 @@
+Altium Designer Pick and Place Locations
+C:\Users\ASUS\Desktop\MicroFlux\Project Outputs for MicroFlux\Pick Place for PCB1.csv
+
+========================================================================================================================
+File Design Information:
+
+Date:       21/05/26
+Time:       21:41
+Revision:   Not in VersionControl
+Variant:    No variations
+Units used: mm
+
+"Designator","Comment","Layer","Footprint","Center-X(mm)","Center-Y(mm)","Rotation","Description"
+"R9","1K","TopLayer","FP-RC0603-0_55-IPC_C","102.4890","77.8510","180","RES 1K OHM 1% 1/10W 0603"
+"R8","330 Ohm","TopLayer","RESC2013X60X35LL10T20","82.1690","83.8200","270","Chip Resistor, 330 Ohm, +/- 1%, 125 mW, -55 to 155 degC, 0805 (2012 Metric), RoHS, Tape and Reel"
+"R7","1K","TopLayer","FP-RC0603-0_55-IPC_C","102.4890","82.7126","0","RES 1K OHM 1% 1/10W 0603"
+"R6","10K","TopLayer","RESC1609X50X30NL8T20","109.4740","82.7126","180","Chip Resistor, 10 KOhm, +/- 1%, 100 mW, -55 to 155 degC, 0603 (1608 Metric), RoHS, Tape and Reel"
+"R5","1K","TopLayer","FP-RC0603-0_55-IPC_C","121.8783","76.5810","0","RES 1K OHM 1% 1/10W 0603"
+"R4","470 ohm","TopLayer","RESC2013X60X35LL10T20","77.2160","72.6440","270","Chip Resistor, 470 Ohm, +/- 1%, 125 mW, -55 to 155 degC, 0805 (2012 Metric), RoHS, Tape and Reel"
+"R3","10K","TopLayer","RESC1609X50X30NL8T20","82.1690","95.1731","270","Chip Resistor, 10 KOhm, +/- 1%, 100 mW, -55 to 155 degC, 0603 (1608 Metric), RoHS, Tape and Reel"
+"R2","330 Ohm","TopLayer","RESC2013X60X35LL10T20","87.2490","83.8200","270","Chip Resistor, 330 Ohm, +/- 1%, 125 mW, -55 to 155 degC, 0805 (2012 Metric), RoHS, Tape and Reel"
+"R1","470 ohm","TopLayer","RESC2013X60X35LL10T20","87.2490","89.1540","270","Chip Resistor, 470 Ohm, +/- 1%, 125 mW, -55 to 155 degC, 0805 (2012 Metric), RoHS, Tape and Reel"
+"D2","SS14","TopLayer","FP-403AE-MFG","119.3800","83.4390","180","DIODE SCHOTTKY 40V 1A SMA"
+"C10","0.1uF","TopLayer","FP-CC0603-DA-MFG","116.0300","89.4225","90","CAP CER 0.1UF 50V X7R 0603"
+"C9","0.1uF","TopLayer","FP-CC0603-DA-MFG","116.0300","95.6310","90","CAP CER 0.1UF 50V X7R 0603"
+"C8","10uF","TopLayer","FP-CL05A106MP5NUNC-MFG","122.3300","88.8600","90","CAP CER 10UF 10V X5R 0402"
+"C7","10uF","TopLayer","FP-CL05A106MP5NUNC-MFG","122.3010","94.9960","0","CAP CER 10UF 10V X5R 0402"
+"C5","0.1uF","TopLayer","FP-CC0603-DA-MFG","72.2630","72.6440","90","CAP CER 0.1UF 50V X7R 0603"
+"C4","0.1uF","TopLayer","FP-CC0603-DA-MFG","82.2960","89.4080","90","CAP CER 0.1UF 50V X7R 0603"
+"C3","1uF","TopLayer","FP-CC0603-DB-MFG","87.5350","95.4920","90","CAP CER 1UF 50V X7R 0603"
+"C2","0.1uF","TopLayer","FP-CC0603-DA-MFG","82.1690","102.1639","270","CAP CER 0.1UF 50V X7R 0603"
+"C1","22uF","TopLayer","FP-CL31-IPC_C","87.6600","102.7430","90","Cap Ceramic 1uF 16V X7R ±10% SMD 1206 +125°C Embossed T/R"

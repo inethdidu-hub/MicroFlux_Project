@@ -17,9 +17,9 @@ MicroFlux is a hybrid hardware-software IoT security system designed to prevent 
 
 | Directory | Contents |
 | :--- | :--- |
-| **[`firmware/`](firmware/)** | ESP32 tracker firmware (`esp32_tracker.ino`), Flutter mobile app (`lib/`), HTTP-to-HTTPS relay proxies, and **[detailed firmware README](firmware/README.md)**. |
-| **[`pcb/`](pcb/)** | Altium Designer schematics (`esp32 schematic.SchDoc`), PCB layouts, Gerber fabrication outputs, and Pick & Place files. |
-| **[`hardware/`](hardware/)** | SolidWorks 3D mechanical enclosure CAD assemblies and STEP files (`Microflux_Solidworks/`). |
+| **[`firmware/`](firmware/)** | ESP32 tracker firmware (`esp32_tracker.ino`), Flutter mobile app (`lib/`), HTTP-to-HTTPS relay proxies, and **[Firmware & App README](firmware/README.md)**. |
+| **[`pcb/`](pcb/)** | Altium Designer schematics (`esp32 schematic.SchDoc`), 2-layer PCB layouts, Gerber fabrication outputs, BOM, and **[PCB & Schematic README](pcb/README.md)**. |
+| **[`hardware/`](hardware/)** | SolidWorks 2024 3-tier mechanical enclosure CAD assemblies, STEP AP214 parts, and **[Hardware Enclosure README](hardware/README.md)**. |
 
 ---
 

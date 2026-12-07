@@ -8,15 +8,28 @@
 
 MicroFlux is a hybrid hardware-software IoT security system designed to prevent theft and track valuables (e.g., bags, vehicles) in real-time. It leverages an ESP32 microcontroller interfaced with an Ai-Thinker A9G cellular/GPS module, linked to a Firebase Realtime Database and controlled via a premium Flutter mobile application.
 
+> [!TIP]
+> Looking for deep-dive embedded firmware, mathematical models, Flutter app architecture, and flashing instructions? See the dedicated **[Firmware & Mobile App Documentation](firmware/README.md)**.
+
+---
+
+## 📁 Repository Overview
+
+| Directory | Contents |
+| :--- | :--- |
+| **[`firmware/`](firmware/)** | ESP32 tracker firmware (`esp32_tracker.ino`), Flutter mobile app (`lib/`), HTTP-to-HTTPS relay proxies, and **[detailed firmware README](firmware/README.md)**. |
+| **[`pcb/`](pcb/)** | Altium Designer schematics (`esp32 schematic.SchDoc`), PCB layouts, Gerber fabrication outputs, and Pick & Place files. |
+| **[`hardware/`](hardware/)** | SolidWorks 3D mechanical enclosure CAD assemblies and STEP files (`Microflux_Solidworks/`). |
+
 ---
 
 ## ⚡ Key Features
 
-*   **Dual-Mode Localization:** High-accuracy GPS tracking combined with cellular tower LBS (Location Based Services) fallback for indoor tracking.
+*   **Dual-Mode Localization:** High-accuracy GPS tracking combined with Wi-Fi geolocation and cellular tower LBS (Location Based Services) fallback for indoor tracking.
 *   **Smart Wi-Fi Safe-Zones:** Automatically senses home/safe Wi-Fi networks to dynamically switch off high-power GPRS cellular tracking, extending battery life.
 *   **Independent Warning Systems:** Dynamic, non-blocking warning alarms (Beep-Beep warning tone) on GPIO 13 and LED alerts on GPIO 14.
 *   **Local Battery ADC Sensing:** Hardware-level voltage division monitored locally via ESP32 ADC (GPIO 34) for accurate live battery metrics.
-*   **Live GSM Signal Tracking:** Continuous signal strength (CSQ) polling, allowing the mobile app to monitor cellular connection quality (Excellent, Good, Poor, Weak, No Signal) in real-time.
+*   **Live GSM Signal Tracking:** Continuous signal strength (CSQ) polling, allowing the mobile app to monitor cellular connection quality (Excellent, Stable, Poor, Very Weak, No Signal) in real-time.
 *   **Remote SMS Configuration & Sign Out:** Reset or update tracker Wi-Fi credentials via SMS commands (`WIFI:SSID,Password` or `WIFI:RESET`).
 *   **Instant Command Delivery:** Hybrid connection management (Wi-Fi HTTP / GPRS MQTT) for instant warning controls, threshold configurations, and tamper resets.
 
@@ -29,30 +42,30 @@ The following diagram illustrates the hardware communication and cloud synchroni
 ```mermaid
 graph TD
     %% Hardware Layer
-    subgraph Hardware Layer (Tracker Module)
-        ESP32[ESP32 Main MCU]
-        A9G[A9G GPS/GPRS Module]
-        Buzzer[Piezo Buzzer - GPIO 13]
-        LED[Warning LED - GPIO 14]
-        Reed[Reed Tamper Switch - GPIO 26]
-        Divider[Resistor Voltage Divider - GPIO 34]
+    subgraph HW["Hardware Layer - Tracker Module"]
+        ESP32["ESP32 Main MCU"]
+        A9G["A9G GPS/GPRS Module"]
+        Buzzer["Piezo Buzzer - GPIO 13"]
+        LED["Warning LED - GPIO 14"]
+        Reed["Reed Tamper Switch - GPIO 32"]
+        Divider["Resistor Voltage Divider - GPIO 34"]
 
-        ESP32 <-->|UART2 Serial Link| A9G
+        ESP32 <-->|UART Serial Link| A9G
         ESP32 -->|PWM/GPIO| Buzzer
         ESP32 -->|GPIO| LED
-        ESP32 <-- |GPIO Pullup| Reed
-        ESP32 <-- |Analog Read| Divider
+        Reed -->|Active-Low Input| ESP32
+        Divider -->|Analog Read| ESP32
     end
 
     %% Network & Cloud Layer
-    subgraph Cloud Layer
-        Firebase[Firebase Realtime Database]
-        TS[ThingSpeak MQTT Broker]
+    subgraph CLOUD["Cloud Layer"]
+        Firebase["Firebase Realtime Database"]
+        TS["ThingSpeak MQTT Broker"]
     end
 
     %% User Layer
-    subgraph Mobile Layer
-        App[Flutter Mobile Application]
+    subgraph MOBILE["Mobile Layer"]
+        App["Flutter Mobile Application"]
     end
 
     %% Connections
@@ -63,25 +76,33 @@ graph TD
 ```
 
 ### 🖼️ Visual Architecture Overview
+
 <p align="center">
-  <img src="assets/software_architecture.png" width="750px" alt="MicroFlux Software Architecture">
+  <img src="firmware/assets/software_architecture.png" width="750" alt="MicroFlux Software Architecture">
 </p>
 
-### 📶 Mathematical Proximity Modeling (Log-Distance Path Loss)
+### 📶 Mathematical Proximity Modeling (EMA + Log-Distance Path Loss)
 
-To estimate proximity distance ($d$) using the Wi-Fi RSSI (Received Signal Strength Indicator), the ESP32 firmware implements the **Log-Distance Path Loss Model**:
+To suppress indoor multipath fluctuations, the ESP32 first smooths raw Wi-Fi RSSI readings using an **Exponential Moving Average (EMA)** filter ($\alpha = 0.25$):
 
-$$RSSI = -10n \log_{10}(d) + A$$
+$$\mathrm{RSSI}_{\mathrm{smooth}}[k] = 0.25\,\mathrm{RSSI}_{\mathrm{raw}}[k] + 0.75\,\mathrm{RSSI}_{\mathrm{smooth}}[k-1]$$
+
+To estimate proximity distance ($d$) using the smoothed Wi-Fi RSSI, the ESP32 firmware implements the **Log-Distance Path Loss Model**:
+
+$$\mathrm{RSSI} = -10n \log_{10}(d) + A$$
 
 Solving for distance ($d$) yields the formula executed in the tracker's firmware:
 
-$$d = 10^{\frac{A - RSSI}{10n}}$$
+$$d = 10^{\frac{A - \mathrm{RSSI}_{\mathrm{smooth}}}{10n}}$$
 
 Where:
 *   $d$ = Estimated distance in meters.
-*   $A$ = Received signal strength at 1 meter (calibrated to **$-45.0\text{ dBm}$**).
+*   $A$ = Received signal strength at 1 meter (calibrated to **$-45.0\ \mathrm{dBm}$**).
 *   $n$ = Path loss exponent (calibrated to **$2.8$** for typical indoor environments with minor obstructions).
 
+*(Additional equations for battery ADC SoC estimation, Haversine GPS distance, NMEA conversion, and CSQ power mapping are documented in [firmware/README.md](firmware/README.md#-mathematical-models--signal-processing).)*
+
+---
 
 ### 🔌 Circuit Schematic & PCB Design
 
@@ -89,7 +110,7 @@ Below are the custom circuit schematic and PCB board layout designed for the Mic
 
 | Circuit Schematic | PCB Layout |
 | :---: | :---: |
-| ![Circuit Schematic](assets/circuit_schematic.png) | ![PCB Layout](assets/pcb_routing.jpg) |
+| ![Circuit Schematic](firmware/assets/circuit_schematic.png) | ![PCB Layout](firmware/assets/pcb_routing.jpg) |
 
 ---
 
@@ -102,8 +123,7 @@ Below are the custom circuit schematic and PCB board layout designed for the Mic
 | **GPIO 15 (IO15)** | A9G PWR_KEY | Connected to A9G Power pin via transistor to boot/reset the module |
 | **GPIO 32 (IO32)** | Reed Switch | Magnetic tamper detection sensor (Input / Active-Low) |
 | **GPIO 34 (IO34)** | Battery Divider | Analog Input connected to middle of a 100k/100k voltage divider |
-| **GPIO 16 (RX2)** | A9G TXD | Serial receive pin from cellular module |
-| **GPIO 17 (TX2)** | A9G RXD | Serial transmit pin to cellular module |
+| **UART RX / TX** | A9G TXD / RXD | Serial communication link to the cellular/GPS module |
 | **GND** | Shared Ground | Connected to ESP32 GND, A9G GND, and LM2596 Output Negative |
 | **VBAT (A9G)** | LM2596 Out (+) | Regulated 4.2V power supply for cell registration surges |
 
@@ -114,25 +134,25 @@ Below are the custom circuit schematic and PCB board layout designed for the Mic
 
 ## 📱 Mobile App UI Preview & Configurations
 
-The Flutter mobile application provides a premium, user-friendly dashboard interface:
+The Flutter mobile application provides a responsive dashboard that dynamically shifts appearance between secure operation and active tamper/proximity alerts:
 
-<p align="center">
-  <img src="assets/mobile_dashboard.jpg" width="280" alt="Microflux Mobile App Dashboard">
-</p>
+| System Secure State | Device Removed / Tamper Alert |
+| :---: | :---: |
+| <img src="firmware/assets/mobile_dashboard_secure.jpg" width="270" alt="MicroFlux Mobile App - System Secure"> | <img src="firmware/assets/mobile_dashboard_alert.jpg" width="270" alt="MicroFlux Mobile App - Device Removed Alert"> |
 
 ### Key Dashboard Components:
-*   **Dynamic Title Header:** Color-shifts between Green (System Secure) and Red (Proximity Alert / Tamper Triggered).
+*   **Dynamic Title Header:** Color-shifts between Secure (`SYSTEM SECURE`) and Crimson Alert (`DEVICE REMOVED` / Proximity Alert).
 *   **Sign Out (Logout):** Top-right header button clears saved preferences, terminates local background sync services, and opens the SMS app pre-filled with `WIFI:RESET` to clean the device configuration.
-*   **Battery Status Gauge:** Custom-painted visual indicator syncing with ESP32 local ADC.
-*   **GSM Signal Strength Card:** Dynamic cellular strength parser displaying network quality descriptions (Excellent, Good, Poor, Weak, No Signal) with matching status bar colors.
+*   **Battery Status Gauge:** Custom-painted arc visual indicator syncing with ESP32 local ADC.
+*   **GSM Signal Strength Card:** Dynamic cellular strength parser displaying network quality descriptions (Excellent, Stable, Poor, Very Weak, No Signal) with matching status indicator colors.
 
 ### 💻 Software Development & Database Console
 
 Here are previews of the development environment and the cloud database structure:
 
-| Firebase RTDB JSON Tree | Arduino IDE Console | VS Code (main.dart) |
+| Firebase RTDB JSON Tree | Arduino IDE (`esp32_tracker.ino`) | VS Code (`lib/main.dart`) |
 | :---: | :---: | :---: |
-| ![Firebase RTDB](assets/firebase_rtdb.jpg) | ![Arduino IDE](assets/arduino_ide.jpg) | ![VS Code](assets/vscode_main_dart.jpg) |
+| ![Firebase RTDB](firmware/assets/firebase_rtdb.jpg) | ![Arduino IDE](firmware/assets/arduino_ide.jpg) | ![VS Code](firmware/assets/vscode_main_dart.jpg) |
 
 ### 🔄 App-Side Command Debouncing & Rate-Limit Watchdog
 
@@ -168,49 +188,36 @@ You can configure the tracker by sending these SMS commands directly to the SIM 
 The following metrics were captured during system validation and testing:
 
 | Test Scenario | Connection Mode | Average Latency | Success Rate | GPS Accuracy (Outdoors) |
-| :--- | :--- | :--- | :--- | :--- |
-| **Proximity Alert** | Wi-Fi (Direct RTDB) | $< 1.0 \text{ s}$ | $100\%$ | N/A (Indoor RSSI) |
-| **Proximity Alert** | GPRS (ThingHTTP) | $\sim 8.0 \text{ s}$ | $95\%$ | $3 - 5 \text{ meters}$ |
-| **SMS Location Trigger** | GPRS (ThingHTTP) | $\sim 12.0 \text{ s}$ | $98\%$ | $3 - 5 \text{ meters}$ |
-| **Tamper Alert (Magnet)** | Wi-Fi / GPRS | $< 1.0 \text{ s}$ | $100\%$ | N/A (Hardware Interrupt) |
-
+| :--- | :--- | :---: | :---: | :---: |
+| **Proximity Alert** | Wi-Fi (Direct RTDB) | $< 1.0\ \mathrm{s}$ | $100\%$ | N/A (Indoor RSSI) |
+| **Proximity Alert** | GPRS (ThingHTTP) | $\sim 8.0\ \mathrm{s}$ | $95\%$ | $3 - 5\ \mathrm{meters}$ |
+| **SMS Location Trigger** | GPRS (ThingHTTP) | $\sim 12.0\ \mathrm{s}$ | $98\%$ | $3 - 5\ \mathrm{meters}$ |
+| **Tamper Alert (Magnet)** | Wi-Fi / GPRS | $< 1.0\ \mathrm{s}$ | $100\%$ | N/A (Hardware Interrupt) |
 
 ---
 
 ## 🚀 Getting Started
 
+For full step-by-step build, configuration, and relay proxy instructions, see **[firmware/README.md](firmware/README.md#-build-flash--deployment-guide)**.
+
 ### 1. ESP32 Firmware Installation
-1. Open the [esp32_tracker.ino](esp32_tracker/esp32_tracker.ino) file in Arduino IDE.
+1. Open [firmware/esp32_tracker/esp32_tracker.ino](firmware/esp32_tracker/esp32_tracker.ino) in Arduino IDE.
 2. Install dependencies: `TinyGPS++`, `Preferences` (built-in).
 3. Configure your ThingSpeak keys and Firebase credentials inside the code.
 4. Select board `ESP32 Dev Module` and flash the code.
 
 ### 2. Flutter Mobile App Setup
 1. Ensure Flutter SDK is installed on your PC.
-2. Run `flutter pub get` in the project root directory.
-3. Configure your Firebase project options inside `lib/firebase_options.dart`.
+2. Navigate to `firmware/` and run `flutter pub get`.
+3. Configure your Firebase project options inside `firmware/lib/firebase_options.dart`.
 4. Connect your mobile phone and run `flutter run` to launch the app!
-
----
-
-## 👥 Project Demonstration
-
-<p align="center">
-   <video src="https://github.com/user-attachments/assets/fcc2a1b2-7db3-4b27-ac3c-36996fe0e8c6" width="600px" controls></video>
-   <br>
-   <em>Video: Demonstration of how the tracker functions when the user-defined maximum secure distance is exceeded.</em>
-   <br><br>
-   <video src="https://github.com/user-attachments/assets/5b01ec4f-f274-4df6-b0a1-d39a990bd3ad" width="600px" controls></video>
-   <br>
-   <em>Video: Demonstration of device tamper detection. The alert triggers immediately upon magnet separation.</em>
-</p>
 
 ---
 
 ## 👥 Project Group
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/24195e18-96a1-4bf2-8888-00b905282060" width="500px" alt="Team MicroFlux">
+  <img src="https://github.com/user-attachments/assets/24195e18-96a1-4bf2-8888-00b905282060" width="500" alt="Team MicroFlux">
   <br>
   <em>Figure: Team MicroFlux | M.Ineth Didulanga | Gethmin Ranasighe | Dineth Sewmina | Udul Dewmina</em>
 </p>

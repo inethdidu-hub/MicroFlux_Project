@@ -113,6 +113,18 @@ The **Slidable Holder** is both a mechanical retention bracket and part of Micro
    * Local non-blocking piezo buzzer (`GPIO 13`) + warning LED (`GPIO 14`) alarm.
    * Instant Firebase tamper state update (`tamper: true`, `< 1.0 s` latency) shifting the mobile dashboard to the red **`DEVICE REMOVED`** alert screen.
 
+<p align="center">
+  <a href="https://youtube.com/shorts/nIRhGEgOnHw">
+    <img src="https://img.youtube.com/vi/nIRhGEgOnHw/hqdefault.jpg" width="320" alt="Instant Magnetic Tamper Detection Demo">
+  </a>
+  <br>
+  <a href="https://youtube.com/shorts/nIRhGEgOnHw">
+    <img src="https://img.shields.io/badge/Watch%20Tamper%20Demo-YouTube%20Shorts-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="Watch Tamper Demo on YouTube">
+  </a>
+  <br>
+  <em>Video: Instant magnetic tamper alert triggered when the tracker is separated from the slidable holder.</em>
+</p>
+
 ---
 
 ## 📡 RF, Thermal & Acoustic Design Considerations

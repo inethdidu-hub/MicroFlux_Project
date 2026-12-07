@@ -22,7 +22,8 @@ This directory contains the complete embedded firmware, cloud relay infrastructu
 8. [App-Side Rate-Limit Watchdog](#-app-side-rate-limit-watchdog)
 9. [Remote SMS Command Protocol](#-remote-sms-command-protocol)
 10. [Quantitative Validation & Performance Metrics](#-quantitative-validation--performance-metrics)
-11. [Build, Flash & Deployment Guide](#-build-flash--deployment-guide)
+11. [Live System Demonstrations](#-live-system-demonstrations)
+12. [Build, Flash & Deployment Guide](#-build-flash--deployment-guide)
 
 ---
 
@@ -320,6 +321,16 @@ Measured during system-level field and indoor validation:
 | **Proximity Alert** | GPRS (ThingHTTP / MQTT) | $\sim 8.0\ \mathrm{s}$ | $95\%$ | $3 - 5\ \mathrm{m}$ (Outdoor GPS) |
 | **SMS Location Trigger** | GPRS (ThingHTTP) | $\sim 12.0\ \mathrm{s}$ | $98\%$ | $3 - 5\ \mathrm{m}$ (Outdoor GPS) |
 | **Magnetic Tamper Alert** | Wi-Fi / GPRS | $< 1.0\ \mathrm{s}$ | $100\%$ | Instant Hardware Input |
+
+---
+
+## 🎥 Live System Demonstrations
+
+| Proximity Threshold Breach & Alarm Demo | Instant Magnetic Tamper Detection Demo |
+| :---: | :---: |
+| [![Proximity Threshold Breach & Alarm Demo](https://img.youtube.com/vi/WsFquIaDV2k/hqdefault.jpg)](https://youtube.com/shorts/WsFquIaDV2k) | [![Instant Magnetic Tamper Detection Demo](https://img.youtube.com/vi/nIRhGEgOnHw/hqdefault.jpg)](https://youtube.com/shorts/nIRhGEgOnHw) |
+| [![Watch on YouTube](https://img.shields.io/badge/Watch%20Demo-YouTube%20Shorts-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtube.com/shorts/WsFquIaDV2k) | [![Watch on YouTube](https://img.shields.io/badge/Watch%20Demo-YouTube%20Shorts-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtube.com/shorts/nIRhGEgOnHw) |
+| *Real-time alarm activation when the tracker exceeds the user-defined safety distance threshold.* | *Instant local buzzer/LED and mobile alert triggered upon separating the tracker from its magnetic slidable holder.* |
 
 ---
 

@@ -214,6 +214,18 @@ For full step-by-step build, configuration, and relay proxy instructions, see **
 
 ---
 
+## 🎥 Project Demonstrations
+
+Click either preview below to watch live hardware and mobile app demonstrations on YouTube:
+
+| Proximity Threshold Breach & Alarm Demo | Instant Magnetic Tamper Detection Demo |
+| :---: | :---: |
+| [![Proximity Threshold Breach & Alarm Demo](https://img.youtube.com/vi/WsFquIaDV2k/hqdefault.jpg)](https://youtube.com/shorts/WsFquIaDV2k) | [![Instant Magnetic Tamper Detection Demo](https://img.youtube.com/vi/nIRhGEgOnHw/hqdefault.jpg)](https://youtube.com/shorts/nIRhGEgOnHw) |
+| [![Watch on YouTube](https://img.shields.io/badge/Watch%20Demo-YouTube%20Shorts-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtube.com/shorts/WsFquIaDV2k) | [![Watch on YouTube](https://img.shields.io/badge/Watch%20Demo-YouTube%20Shorts-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtube.com/shorts/nIRhGEgOnHw) |
+| *Real-time alarm activation when the tracker exceeds the user-defined safety distance threshold.* | *Instant local buzzer/LED and mobile alert triggered upon separating the tracker from its magnetic slidable holder.* |
+
+---
+
 ## 👥 Project Group
 
 <p align="center">
